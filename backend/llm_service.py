@@ -27,11 +27,11 @@ def analyze_resume(resume_text, job_description):
         Provide the output in valid JSON format with the following structure:
         {{
             "score": <integer between 0-100>,
-            "summary": "<brief summary of the match>",
-            "suggestions": ["<suggestion 1>", "<suggestion 2>", ...],
-            "missing_keywords": ["<keyword 1>", "<keyword 2>", ...]
+            "summary": "<brief summary of the match in Chinese>",
+            "suggestions": ["<suggestion 1 in Chinese>", "<suggestion 2 in Chinese>", ...],
+            "missing_keywords": ["<keyword 1 in Chinese>", "<keyword 2 in Chinese>", ...]
         }}
-        Do not output any markdown formatting or explanations, just the raw JSON.
+        Do not output any markdown formatting or explanations, just the raw JSON. Ensure all text content is in Chinese.
         """
 
         completion = client.chat.completions.create(
@@ -74,9 +74,9 @@ def generate_interview_questions(resume_text):
 
         Provide the output in valid JSON format with the following structure:
         {{
-            "questions": ["<question 1>", "<question 2>", "<question 3>"]
+            "questions": ["<question 1 in Chinese>", "<question 2 in Chinese>", "<question 3 in Chinese>"]
         }}
-        Do not output any markdown formatting or explanations, just the raw JSON.
+        Do not output any markdown formatting or explanations, just the raw JSON. Ensure all questions are in Chinese.
         """
 
         completion = client.chat.completions.create(

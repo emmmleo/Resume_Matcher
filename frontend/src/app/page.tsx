@@ -82,9 +82,9 @@ export default function Home() {
         <div className="bg-indigo-600 p-6 text-white">
           <h1 className="text-3xl font-bold flex items-center gap-2">
             <Briefcase className="w-8 h-8" />
-            AI Smart Resume Matcher
+            AI 智能求职助手
           </h1>
-          <p className="mt-2 opacity-90">Optimize your resume for your dream job with AI</p>
+          <p className="mt-2 opacity-90">使用 AI 优化您的简历，助力获取理想工作</p>
         </div>
 
         {/* Progress Steps */}
@@ -96,7 +96,7 @@ export default function Home() {
                 step === s ? "text-indigo-600 border-b-2 border-indigo-600" : "text-gray-400"
               }`}
             >
-              Step {s}: {s === 1 ? "Upload Resume" : s === 2 ? "Job Description" : "Analysis"}
+              步骤 {s}: {s === 1 ? "上传简历" : s === 2 ? "职位描述" : "AI 分析"}
             </div>
           ))}
         </div>
@@ -129,9 +129,9 @@ export default function Home() {
                   </div>
                   <div>
                     <p className="text-xl font-semibold text-gray-700">
-                      {loading ? "Parsing Resume..." : "Drop your Resume PDF here"}
+                      {loading ? "正在解析简历..." : "将您的 PDF 简历拖放到此处"}
                     </p>
-                    <p className="text-gray-500 mt-2">or click to browse</p>
+                    <p className="text-gray-500 mt-2">或点击浏览文件</p>
                   </div>
                 </div>
               </div>
@@ -144,18 +144,18 @@ export default function Home() {
               <div className="flex items-start gap-4 p-4 bg-blue-50 rounded-lg">
                 <FileText className="w-6 h-6 text-blue-600 mt-1" />
                 <div>
-                  <h3 className="font-semibold text-blue-900">Resume Parsed Successfully</h3>
+                  <h3 className="font-semibold text-blue-900">简历解析成功</h3>
                   <p className="text-blue-700 text-sm mt-1 line-clamp-2">{resumeText.substring(0, 200)}...</p>
                 </div>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Paste Job Description (JD)
+                  粘贴职位描述 (JD)
                 </label>
                 <textarea
                   className="w-full h-64 p-4 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none resize-none"
-                  placeholder="Paste the job description here..."
+                  placeholder="在此处粘贴职位描述..."
                   value={jobDescription}
                   onChange={(e) => setJobDescription(e.target.value)}
                 ></textarea>
@@ -171,11 +171,11 @@ export default function Home() {
                 >
                   {loading ? (
                     <>
-                      <RefreshCw className="w-5 h-5 animate-spin" /> Analyzing...
+                      <RefreshCw className="w-5 h-5 animate-spin" /> 正在分析...
                     </>
                   ) : (
                     <>
-                      Analyze Match <ChevronRight className="w-5 h-5" />
+                      开始分析 <ChevronRight className="w-5 h-5" />
                     </>
                   )}
                 </button>
@@ -192,7 +192,7 @@ export default function Home() {
                   {analysisResult.score}
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold">Match Score</h2>
+                  <h2 className="text-2xl font-bold">匹配得分</h2>
                   <p className="opacity-90 mt-1">{analysisResult.summary}</p>
                 </div>
               </div>
@@ -202,7 +202,7 @@ export default function Home() {
                 <div className="border rounded-xl p-6">
                   <h3 className="font-semibold text-lg mb-4 text-gray-800 flex items-center gap-2">
                     <CheckCircle className="w-5 h-5 text-green-500" />
-                    Suggestions
+                    优化建议
                   </h3>
                   <ul className="space-y-3">
                     {analysisResult.suggestions.map((item: string, i: number) => (
@@ -219,7 +219,7 @@ export default function Home() {
                 <div className="border rounded-xl p-6">
                   <h3 className="font-semibold text-lg mb-4 text-gray-800 flex items-center gap-2">
                     <AlertCircle className="w-5 h-5 text-orange-500" />
-                    Missing Keywords
+                    缺失关键词
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {analysisResult.missing_keywords.map((kw: string, i: number) => (
@@ -237,13 +237,13 @@ export default function Home() {
               {/* Interview Questions */}
               <div className="border-t pt-8">
                 <div className="flex justify-between items-center mb-6">
-                  <h3 className="font-semibold text-xl text-gray-800">Mock Interview</h3>
+                  <h3 className="font-semibold text-xl text-gray-800">模拟面试</h3>
                   <button
                     onClick={generateInterviewQuestions}
                     disabled={loading}
                     className="text-indigo-600 font-medium hover:text-indigo-800"
                   >
-                    {interviewQuestions.length > 0 ? "Regenerate Questions" : "Generate Questions"}
+                    {interviewQuestions.length > 0 ? "重新生成问题" : "生成面试题"}
                   </button>
                 </div>
 
@@ -271,7 +271,7 @@ export default function Home() {
                    }}
                    className="text-gray-500 hover:text-gray-800 underline"
                  >
-                   Start Over
+                   重新开始
                  </button>
               </div>
             </div>
